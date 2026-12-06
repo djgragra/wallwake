@@ -218,9 +218,9 @@ public class MainActivity extends Activity {
     }
 
     private void saveAndStart() {
-        prefs.save(etUrl.getText().toString().trim().replaceAll("/+$", ""),
-                etHook.getText().toString().trim(),
-                etKey.getText().toString().trim(),
+        prefs.save(sinSpazi(etUrl).replaceAll("/+$", ""),
+                sinSpazi(etHook),
+                sinSpazi(etKey),
                 toInt(etPort, 8765),
                 sbSens.getProgress(),
                 toInt(etWake, 60),
@@ -230,7 +230,7 @@ public class MainActivity extends Activity {
                 cbAlways.isChecked(),
                 cbLaunch.isChecked(),
                 rbCompanion.isChecked() ? "companion" : "dashboard",
-                etDash.getText().toString().trim());
+                sinSpazi(etDash));
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
         }
@@ -342,6 +342,11 @@ public class MainActivity extends Activity {
         e.setInputType(number ? InputType.TYPE_CLASS_NUMBER : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         root.addView(e);
         return e;
+    }
+
+    /** URL, id, chiavi e percorsi non hanno mai spazi: la tastiera ne inserisce a volte uno per sbaglio */
+    private static String sinSpazi(EditText e) {
+        return e.getText().toString().replaceAll("\\s+", "");
     }
 
     private void button(LinearLayout root, String label, View.OnClickListener l) {

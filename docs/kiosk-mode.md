@@ -63,7 +63,13 @@ adb shell pm enable <package>                   # turn it back on
 ```
 
 **Never disable**: the launcher, `com.android.systemui`, the Settings app, the keyboard, the package
-installer, and the WebView (`com.google.android.webview` or `com.android.webview`): WallWake needs it.
+installer, Google Play services (`com.google.android.gms`) if you use the HA Companion app, and **the
+WebView provider**: WallWake needs it. On many tablets that is `com.google.android.webview`, but on some
+(Android 9 with a recent Chrome) it is **Chrome itself**. Check which one before disabling anything:
+
+```bash
+adb shell dumpsys webviewupdate | grep -i "current webview package"
+```
 When unsure, leave it. Good candidates are the manufacturer's browser, music, video, gallery, email,
 "app store" and update agents. Disable one at a time and check the tablet still behaves.
 
@@ -74,6 +80,11 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 ```
+
+Measured on one Android 9 tablet with 4 GB: disabling about 30 preinstalled apps (Google apps such
+as Search, Messages, YouTube and Maps, the Play Store, and the maker's updater and test tools) raised
+available RAM from 1.6 GB to 2.1 GB. CPU was already nearly idle, so do not expect miracles: the
+slowness of an old tablet is mostly the browser engine, not Android.
 
 Also: keep the tablet on a fixed IP, set the dashboard brightness low, keep it on the charger, and in
 Settings > Wi-Fi > Advanced set "Keep Wi-Fi on during sleep" to Always.
