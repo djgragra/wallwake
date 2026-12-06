@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WallWake</string>
+    <string name="hint_url">Home Assistant URL</string>
+    <string name="hint_hook">Webhook ID (motion)</string>
+    <string name="hint_key">Command key (same as in HA)</string>
+    <string name="hint_port">Command server port</string>
+    <string name="hint_wake">Seconds the screen stays on after motion</string>
+    <string name="hint_cool">Minimum seconds between two motions</string>
+    <string name="cb_motion">Motion detection enabled</string>
+    <string name="cb_always">Camera on even when the screen is on (usually off: heavy on old tablets)</string>
+    <string name="cb_launch">After waking, bring the dashboard to the front</string>
+    <string name="cb_boot">At tablet boot: start WallWake and open the dashboard</string>
+    <string name="lbl_viewer">What to show after a wake-up and at boot</string>
+    <string name="rb_dash">Dashboard in WallWake\'s own WebView (recommended)</string>
+    <string name="rb_companion">Home Assistant Companion app</string>
+    <string name="hint_dash">Dashboard path or URL (e.g. /lovelace/0; empty = HA home)</string>
+    <string name="btn_save">Save and start</string>
+    <string name="btn_open">Open the dashboard</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_test_wake">Test wake-up in 10 seconds (turn the screen off with the button)</string>
+    <string name="toast_test_wake">Turn the screen off: it should come back on in 10 seconds</string>
+    <string name="btn_launch_ha">Open the HA Companion app</string>
+    <string name="toast_no_ha">HA Companion app not found</string>
+    <string name="btn_battery">Exclude from battery saving</string>
+    <string name="btn_admin">Enable device admin (needed to turn the screen off from HA)</string>
+    <string name="toast_admin_on">Device admin already enabled</string>
+    <string name="admin_expl">Needed to turn the screen off on command from Home Assistant.</string>
+    <string name="btn_test_off">Test screen off (needs device admin)</string>
+    <string name="toast_saved">Saved</string>
+    <string name="toast_batt_done">Already excluded from battery saving</string>
+    <string name="toast_batt_pick">Choose \"All apps\", then WallWake, then \"Don\'t optimize\"</string>
+    <string name="toast_batt_manual">Open Settings > Apps > WallWake > Battery and turn optimization off</string>
+    <string name="chk_cam_ok">Camera permission: ok</string>
+    <string name="chk_cam_bad">Camera permission: MISSING (grant it)</string>
+    <string name="chk_batt_ok">Battery saving: excluded</string>
+    <string name="chk_batt_bad">Battery saving: ACTIVE (tap \"Exclude from battery saving\")</string>
+    <string name="chk_admin_ok">Device admin: enabled</string>
+    <string name="chk_admin_bad">Device admin: NOT enabled (needed to turn the screen off from HA)</string>
+    <string name="chk_svc_ok">Service: running</string>
+    <string name="chk_svc_bad">Service: STOPPED (tap \"Save and start\")</string>
+    <string name="chk_boot_ok">Start at tablet boot: enabled</string>
+    <string name="chk_boot_bad">Start at boot: NOT enabled (tick the option and tap \"Save and start\")</string>
+    <string name="notif_title">WallWake is running</string>
+    <string name="notif_text">Motion detection and commands from HA</string>
+</resources>

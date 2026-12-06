@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.djgragra.wallwake'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.djgragra.wallwake'
+        minSdk 26
+        // target 28 = Android 9 (il tablet): niente restrizioni piu' recenti su servizi e avvio attivita' dal background
+        targetSdk 28
+        versionCode 10
+        versionName '0.10'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

@@ -1,0 +1,53 @@
+# WallWake: Home Assistant side. Put this file in packages/ (or merge it into your configuration).
+# Replace:
+#   WEBHOOK_ID    the "Webhook ID" you typed in the app (use a long random string)
+#   TABLET_IP     the tablet's IP address (give it a fixed address in your router)
+#   COMMAND_KEY   the "Command key" you typed in the app
+# Better: put the three values in secrets.yaml and use !secret.
+
+rest_command:
+  wallwake_screen_on:
+    url: "http://TABLET_IP:8765/screen_on?sec=60&key=COMMAND_KEY"
+    method: get
+    timeout: 5
+  wallwake_screen_off:
+    url: "http://TABLET_IP:8765/screen_off?key=COMMAND_KEY"
+    method: get
+    timeout: 5
+  wallwake_reload:
+    url: "http://TABLET_IP:8765/reload?key=COMMAND_KEY"
+    method: get
+    timeout: 5
+  wallwake_status:
+    url: "http://TABLET_IP:8765/status?key=COMMAND_KEY"
+    method: get
+    timeout: 5
+
+template:
+  - triggers:
+      - trigger: webhook
+        webhook_id: WEBHOOK_ID
+        allowed_methods:
+          - POST
+        local_only: true
+    binary_sensor:
+      - name: Tablet motion
+        unique_id: wallwake_tablet_motion
+        device_class: motion
+        state: "on"
+        auto_off: 30
+        attributes:
+          score: "{{ trigger.json.score | default(0) }}"
+
+# Optional: reload the dashboard on the tablet 2 minutes after Home Assistant starts
+# (after a restart the page can stay stuck on the old frontend).
+automation:
+  - alias: wallwake_reload_after_ha_start
+    id: wallwake_reload_after_ha_start
+    triggers:
+      - trigger: homeassistant
+        event: start
+    actions:
+      - delay: "00:02:00"
+      - action: rest_command.wallwake_reload
+        continue_on_error: true

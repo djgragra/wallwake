@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WallWake</string>
+    <string name="hint_url">URL di Home Assistant</string>
+    <string name="hint_hook">ID del webhook (movimento)</string>
+    <string name="hint_key">Chiave per i comandi (la stessa dell\'HA)</string>
+    <string name="hint_port">Porta del server comandi</string>
+    <string name="hint_wake">Secondi di schermo acceso dopo un movimento</string>
+    <string name="hint_cool">Secondi minimi tra due movimenti</string>
+    <string name="cb_motion">Rilevamento movimento attivo</string>
+    <string name="cb_always">Camera accesa anche a schermo acceso (di solito no: pesa sul tablet)</string>
+    <string name="cb_launch">Dopo la sveglia porta davanti la dashboard</string>
+    <string name="cb_boot">All\'avvio del tablet: avvia WallWake e apri la dashboard</string>
+    <string name="lbl_viewer">Cosa mostrare dopo una sveglia e all\'avvio</string>
+    <string name="rb_dash">Dashboard nella WebView di WallWake (consigliato)</string>
+    <string name="rb_companion">App Home Assistant Companion</string>
+    <string name="hint_dash">Percorso o URL della dashboard (es. /lovelace/0; vuoto = home di HA)</string>
+    <string name="btn_save">Salva e avvia</string>
+    <string name="btn_open">Apri la dashboard</string>
+    <string name="btn_stop">Ferma</string>
+    <string name="btn_test_wake">Prova sveglia tra 10 secondi (spegni lo schermo col tasto)</string>
+    <string name="toast_test_wake">Spegni lo schermo: tra 10 secondi dovrebbe riaccendersi</string>
+    <string name="btn_launch_ha">Lancia l\'app HA</string>
+    <string name="toast_no_ha">App HA non trovata</string>
+    <string name="btn_battery">Escludi dal risparmio batteria</string>
+    <string name="btn_admin">Attiva amministratore (serve per spegnere lo schermo da HA)</string>
+    <string name="toast_admin_on">Amministratore gia\' attivo</string>
+    <string name="admin_expl">Serve per spegnere lo schermo su comando di Home Assistant.</string>
+    <string name="btn_test_off">Prova spegnimento schermo (serve l\'amministratore)</string>
+    <string name="toast_saved">Salvato</string>
+    <string name="toast_batt_done">Gia\' escluso dal risparmio batteria</string>
+    <string name="toast_batt_pick">Scegli \"Tutte le app\", poi WallWake, poi \"Non ottimizzare\"</string>
+    <string name="toast_batt_manual">Apri Impostazioni > App > WallWake > Batteria e togli l\'ottimizzazione</string>
+    <string name="chk_cam_ok">Permesso camera: ok</string>
+    <string name="chk_cam_bad">Permesso camera: MANCANTE (concedilo)</string>
+    <string name="chk_batt_ok">Risparmio batteria: escluso</string>
+    <string name="chk_batt_bad">Risparmio batteria: ATTIVO (tocca \"Escludi dal risparmio batteria\")</string>
+    <string name="chk_admin_ok">Amministratore: attivo</string>
+    <string name="chk_admin_bad">Amministratore: NON attivo (serve per spegnere lo schermo da HA)</string>
+    <string name="chk_svc_ok">Servizio: attivo</string>
+    <string name="chk_svc_bad">Servizio: FERMO (tocca \"Salva e avvia\")</string>
+    <string name="chk_boot_ok">Avvio all\'accensione del tablet: attivo</string>
+    <string name="chk_boot_bad">Avvio all\'accensione: NON attivo (spunta l\'opzione e tocca \"Salva e avvia\")</string>
+    <string name="notif_title">WallWake attivo</string>
+    <string name="notif_text">Rilevamento movimento e comandi dall\'HA</string>
+</resources>
