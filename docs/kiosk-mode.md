@@ -3,9 +3,10 @@
 Two optional steps that make a slow tablet behave like a dedicated panel. Both are **reversible**, need
 a computer with `adb` once, and neither replaces Android.
 
-> **Not yet tested on a real tablet.** Both parts are new in 0.11: the code builds, but nobody has run
-> them yet. Vendor ROMs can also refuse `set-device-owner`. Read "Undo" first, and please report what
-> happens on your tablet.
+> **Tested on one tablet** (Yotopt K107, Android 9, MediaTek): `set-device-owner`, locking, restart
+> persistence (WallWake starts at boot as the Home app), the Restart button, and releasing device owner
+> all worked. Other devices are unverified: vendor ROMs can refuse `set-device-owner`. Read "Undo" first,
+> and please report what happens on your tablet.
 
 ## 1. Kiosk mode (device owner)
 
