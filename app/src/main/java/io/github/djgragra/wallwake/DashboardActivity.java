@@ -173,6 +173,7 @@ public class DashboardActivity extends Activity {
         super.onResume();
         davanti = true;
         hideBars();
+        KioskMode.lockIfWanted(this, new Prefs(this).kioskMode());
         web.onResume();
         web.resumeTimers();
         // se nel frattempo e' cambiata la pagina scelta nelle impostazioni, la ricarica; altrimenti NIENTE ricarica
@@ -195,6 +196,28 @@ public class DashboardActivity extends Activity {
                 | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+    }
+
+    private int angoloTocchi;
+    private long angoloDa;
+
+    /** 5 tocchi in 3 secondi nell'angolo in alto a sinistra aprono le impostazioni (anche in modalita' kiosk) */
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+            final float lato = 96 * getResources().getDisplayMetrics().density;
+            if (e.getX() < lato && e.getY() < lato) {
+                final long now = SystemClock.elapsedRealtime();
+                angoloTocchi = now - angoloDa > 3000 ? 1 : angoloTocchi + 1;
+                angoloDa = now;
+                if (angoloTocchi >= 5) {
+                    angoloTocchi = 0;
+                    startActivity(new Intent(this, MainActivity.class));
+                    return true;
+                }
+            }
+        }
+        return super.dispatchTouchEvent(e);
     }
 
     @Override

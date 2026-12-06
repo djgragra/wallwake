@@ -114,6 +114,15 @@ final class Prefs {
         return haUrl() + (p.startsWith("/") ? p : "/" + p);
     }
 
+    /** modalita' kiosk (serve il device owner) */
+    boolean kioskMode() {
+        return sp.getBoolean("kioskMode", false);
+    }
+
+    void setKioskMode(boolean v) {
+        sp.edit().putBoolean("kioskMode", v).apply();
+    }
+
     /** il servizio deve girare (impostato da "Salva e avvia", tolto da "Ferma") */
     boolean serviceWanted() {
         return sp.getBoolean("wanted", false);

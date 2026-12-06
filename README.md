@@ -37,6 +37,11 @@ Copy [`homeassistant/wallwake.yaml`](homeassistant/wallwake.yaml) into your `pac
 into your configuration), replace the three placeholders and restart. You get
 `binary_sensor.tablet_motion`, and `rest_command.wallwake_screen_on|screen_off|reload|status`.
 
+## Lock it down (optional)
+
+[`docs/kiosk-mode.md`](docs/kiosk-mode.md) explains how to make WallWake the device owner so the tablet
+stays locked on the dashboard (reversible), and how to disable background bloat on an old Android.
+
 ## Tuning the camera remotely
 
 `/regola?sens=1..100&soglia_buio=1..10&esposizione=N&fps=min-max|auto` changes detection without

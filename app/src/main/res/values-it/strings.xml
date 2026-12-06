@@ -43,4 +43,14 @@
     <string name="chk_boot_bad">Avvio all\'accensione: NON attivo (spunta l\'opzione e tocca \"Salva e avvia\")</string>
     <string name="notif_title">WallWake attivo</string>
     <string name="notif_text">Rilevamento movimento e comandi dall\'HA</string>
+    <string name="lbl_kiosk">Modalita\' kiosk (avanzato)</string>
+    <string name="cb_kiosk">Blocca il tablet su WallWake (niente Home/Recenti, barra di stato, schermata di blocco)</string>
+    <string name="btn_kiosk_apply">Applica modalita\' kiosk</string>
+    <string name="btn_kiosk_release">Rilascia device owner (annulla tutto)</string>
+    <string name="kiosk_owner_yes">Device owner: si\'. La modalita\' kiosk e\' utilizzabile. Per aprire queste impostazioni da bloccato, tocca 5 volte l\'angolo in alto a sinistra.</string>
+    <string name="kiosk_owner_no">Device owner: no. Va impostato una volta da computer con adb, vedi docs/kiosk-mode.md.</string>
+    <string name="toast_kiosk_no_owner">WallWake non e\' device owner: vedi docs/kiosk-mode.md</string>
+    <string name="toast_kiosk_on">Modalita\' kiosk attiva. Si blocca quando compare la dashboard.</string>
+    <string name="toast_kiosk_off">Modalita\' kiosk disattivata.</string>
+    <string name="toast_kiosk_released">Device owner rilasciato. Il tablet e\' tornato normale.</string>
 </resources>

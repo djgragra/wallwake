@@ -43,4 +43,14 @@
     <string name="chk_boot_bad">Start at boot: NOT enabled (tick the option and tap \"Save and start\")</string>
     <string name="notif_title">WallWake is running</string>
     <string name="notif_text">Motion detection and commands from HA</string>
+    <string name="lbl_kiosk">Kiosk mode (advanced)</string>
+    <string name="cb_kiosk">Lock the tablet to WallWake (no Home/Recents, no status bar, no lock screen)</string>
+    <string name="btn_kiosk_apply">Apply kiosk mode</string>
+    <string name="btn_kiosk_release">Release device owner (undo everything)</string>
+    <string name="kiosk_owner_yes">Device owner: yes. Kiosk mode can be used. To open these settings while locked, tap 5 times in the top-left corner.</string>
+    <string name="kiosk_owner_no">Device owner: no. Set it once from a computer with adb, see docs/kiosk-mode.md.</string>
+    <string name="toast_kiosk_no_owner">WallWake is not device owner: see docs/kiosk-mode.md</string>
+    <string name="toast_kiosk_on">Kiosk mode on. It locks when the dashboard is shown.</string>
+    <string name="toast_kiosk_off">Kiosk mode off.</string>
+    <string name="toast_kiosk_released">Device owner released. The tablet is back to normal.</string>
 </resources>

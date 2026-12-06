@@ -46,6 +46,8 @@ public class MainActivity extends Activity {
     private CheckBox cbAlways;
     private CheckBox cbLaunch;
     private EditText etDash;
+    private TextView tvKiosk;
+    private CheckBox cbKiosk;
     private RadioButton rbDash;
     private RadioButton rbCompanion;
     private TextView[] chk;
@@ -178,6 +180,25 @@ public class MainActivity extends Activity {
         button(root, getString(R.string.btn_test_off), v -> startForegroundService(
                 new Intent(this, MotionService.class).setAction(MotionService.ACTION_SCREEN_OFF)));
 
+        root.addView(text(getString(R.string.lbl_kiosk), 15));
+        tvKiosk = text("", 13);
+        root.addView(tvKiosk);
+        cbKiosk = new CheckBox(this);
+        cbKiosk.setText(getString(R.string.cb_kiosk));
+        cbKiosk.setChecked(prefs.kioskMode());
+        root.addView(cbKiosk);
+        button(root, getString(R.string.btn_kiosk_apply), v -> applyKiosk());
+        button(root, getString(R.string.btn_kiosk_release), v -> {
+            if (KioskMode.release(this)) {
+                prefs.setKioskMode(false);
+                cbKiosk.setChecked(false);
+                Toast.makeText(this, R.string.toast_kiosk_released, Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(this, R.string.toast_kiosk_no_owner, Toast.LENGTH_LONG).show();
+            }
+            refresh();
+        });
+
         setContentView(sv);
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
@@ -217,12 +238,27 @@ public class MainActivity extends Activity {
         Toast.makeText(this, getString(R.string.toast_saved), Toast.LENGTH_SHORT).show();
     }
 
+    private void applyKiosk() {
+        final boolean want = cbKiosk.isChecked();
+        if (want && !KioskMode.isOwner(this)) {
+            cbKiosk.setChecked(false);
+            prefs.setKioskMode(false);
+            Toast.makeText(this, R.string.toast_kiosk_no_owner, Toast.LENGTH_LONG).show();
+            return;
+        }
+        prefs.setKioskMode(want);
+        KioskMode.apply(this, want);
+        Toast.makeText(this, want ? R.string.toast_kiosk_on : R.string.toast_kiosk_off, Toast.LENGTH_LONG).show();
+        refresh();
+    }
+
     private void refresh() {
         final PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         final DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE);
         final boolean admin = dpm.isAdminActive(new ComponentName(this, AdminReceiver.class));
         final boolean batt = pm.isIgnoringBatteryOptimizations(getPackageName());
         final boolean cam = checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
+        tvKiosk.setText(KioskMode.isOwner(this) ? getString(R.string.kiosk_owner_yes) : getString(R.string.kiosk_owner_no));
         setChk(0, cam, getString(R.string.chk_cam_ok), getString(R.string.chk_cam_bad));
         setChk(1, batt, getString(R.string.chk_batt_ok), getString(R.string.chk_batt_bad));
         setChk(2, admin, getString(R.string.chk_admin_ok), getString(R.string.chk_admin_bad));
