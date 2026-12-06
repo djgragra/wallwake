@@ -1,5 +1,7 @@
 # WallWake
 
+**English** · [Italiano](README.it.md)
+
 **Turn an old Android tablet into a wall panel for Home Assistant that wakes up when you walk by.**
 
 WallWake is a small, ordinary Android app (no root, no custom ROM, Android 8.0+). It does what
@@ -29,7 +31,7 @@ replace Android: it is a single APK.
 
 ## Quick start (5 steps)
 
-Full guide with troubleshooting: [`docs/quickstart.md`](docs/quickstart.md).
+Full guide with troubleshooting: [`docs/quickstart.md`](docs/quickstart.md) ([italiano](docs/quickstart.it.md)).
 
 1. Install the APK from the [Releases](../../releases) page on the tablet and open WallWake (grant camera).
 2. Type your Home Assistant address (e.g. `http://homeassistant.local:8123`). A webhook ID and command key are generated for you.
@@ -39,20 +41,21 @@ Full guide with troubleshooting: [`docs/quickstart.md`](docs/quickstart.md).
 
 ## Home Assistant side
 
-Copy [`homeassistant/wallwake.yaml`](homeassistant/wallwake.yaml) into your `packages/` folder (or merge it
-into your configuration), replace the three placeholders and restart. You get
+In the app, **Home Assistant setup > Copy Home Assistant YAML** generates the file with your key and webhook;
+paste it as `packages/wallwake.yaml` and restart. (A template with placeholders is in
+[`homeassistant/wallwake.yaml`](homeassistant/wallwake.yaml).) You get
 `binary_sensor.tablet_motion`, and `rest_command.wallwake_screen_on|screen_off|reload|status`.
 
 ## Lock it down (optional)
 
-[`docs/kiosk-mode.md`](docs/kiosk-mode.md) explains how to make WallWake the device owner so the tablet
+[`docs/kiosk-mode.md`](docs/kiosk-mode.md) ([italiano](docs/kiosk-mode.it.md)) explains how to make WallWake the device owner so the tablet
 stays locked on the dashboard (reversible), and how to disable background bloat on an old Android.
 
 ## Tuning the camera remotely
 
-`/regola?sens=1..100&soglia_buio=1..10&esposizione=N&fps=min-max|auto` changes detection without
+`/tune?sens=1..100&dark_threshold=1..10&exposure=N&fps=min-max|auto` changes detection without
 reinstalling; `/status` shows light level, noise, last and maximum score. See
-[`docs/notes-it.md`](docs/notes-it.md) (Italian, detailed) for all endpoints and the unfreeze procedure.
+[`docs/api.md`](docs/api.md) for all endpoints and [`docs/notes-it.md`](docs/notes-it.md) (Italian) for how it works.
 
 ## Build
 
@@ -76,6 +79,10 @@ which a wake-on-motion panel needs. This means distribution is by APK, not Googl
 ## Language
 
 The app is in English and Italian (follows the system language).
+
+## Support the project
+
+WallWake is free. If it saves you a tablet, you can chip in at [ko-fi.com/onairgarage](https://ko-fi.com/onairgarage).
 
 ## License
 
