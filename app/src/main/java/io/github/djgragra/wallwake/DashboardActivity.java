@@ -72,6 +72,7 @@ public class DashboardActivity extends Activity {
                 if (prontaDa == 0) {
                     prontaDa = SystemClock.elapsedRealtime();
                 }
+                scheduleConnectionChecks();
             }
 
             @Override
@@ -103,10 +104,42 @@ public class DashboardActivity extends Activity {
         loadPage();
     }
 
+    private int reloadsForDisconnect;
+    private final Runnable connCheck = this::checkConnected;
+    private final int[] checkDelaysMs = {15000, 40000, 90000, 180000};
+
+    /**
+     * A volte la pagina si apre prima che Home Assistant sia raggiungibile (dopo un avvio, rete lenta): le
+     * schede restano senza stati (punto esclamativo). Dopo il caricamento controlla alcune volte che la pagina
+     * sia collegata e abbia gli stati; se no la ricarica (al massimo 3 volte per avvio).
+     */
+    private void scheduleConnectionChecks() {
+        for (final int delay : checkDelaysMs) {
+            main.postDelayed(connCheck, delay);
+        }
+    }
+
+    private void checkConnected() {
+        if (web == null || !"loaded".equals(Status.page) || reloadsForDisconnect >= 3 || !davanti) {
+            return;
+        }
+        final String js = "(function(){try{var h=document.querySelector('home-assistant');"
+                + "return !!(h&&h.hass&&h.hass.connected&&Object.keys(h.hass.states||{}).length>0);}"
+                + "catch(e){return false;}})()";
+        web.evaluateJavascript(js, v -> {
+            if ("false".equals(v) && reloadsForDisconnect < 3) {
+                reloadsForDisconnect++;
+                Status.page = "reloading (not connected)";
+                loadPage();
+            }
+        });
+    }
+
     private void loadPage() {
         final String url = new Prefs(this).viewerUrl();
         loadedUrl = url;
         prontaDa = 0;
+        main.removeCallbacks(connCheck);
         Status.pageLoads++;
         Status.page = "loading";
         web.loadUrl(url);

@@ -79,7 +79,6 @@ public class MainActivity extends Activity {
     @Override
     protected void attachBaseContext(android.content.Context base) {
         final String lang = base.getSharedPreferences("wallwake", MODE_PRIVATE).getString("lang", "");
-        android.util.Log.i("WallWake", "lang override=" + lang);
         if (lang.isEmpty()) {
             super.attachBaseContext(base);
             return;

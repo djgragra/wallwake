@@ -20,16 +20,22 @@ replace Android: it is a single APK.
 
 > Status: early. Tested on one tablet so far. Reports from other devices are very welcome (open an issue).
 
-## Install
+## Screenshots
 
-1. Download the APK from the Releases page (or build it, see below) and install it on the tablet.
-2. Open WallWake and grant the camera permission.
-3. Fill in:
-   - **Home Assistant URL**, e.g. `http://192.168.1.10:8123`
-   - **Dashboard path or URL**, e.g. `/lovelace/0` (empty = HA home). Log in once inside the WebView.
-   - **Webhook ID** and **command key**: random strings you choose (see Home Assistant side).
-4. Tap **Save and start**, then **Exclude from battery saving** and **Enable device admin**
-   (admin is only needed to switch the screen off from HA).
+<p>
+<img src="docs/screenshots/01-welcome.png" width="48%"> <img src="docs/screenshots/02-connect.png" width="48%">
+<img src="docs/screenshots/03-setup.png" width="48%"> <img src="docs/screenshots/04-motion.png" width="48%">
+</p>
+
+## Quick start (5 steps)
+
+Full guide with troubleshooting: [`docs/quickstart.md`](docs/quickstart.md).
+
+1. Install the APK from the [Releases](../../releases) page on the tablet and open WallWake (grant camera).
+2. Type your Home Assistant address (e.g. `http://homeassistant.local:8123`). A webhook ID and command key are generated for you.
+3. Tap **Copy Home Assistant YAML**, paste it into `packages/wallwake.yaml` in Home Assistant, restart HA.
+4. Build a dashboard in HA for the tablet ([`homeassistant/example-dashboard.yaml`](homeassistant/example-dashboard.yaml) is a starting point) and put its path in WallWake.
+5. Tap **Save and start**, then **Open the dashboard** and log in once.
 
 ## Home Assistant side
 
