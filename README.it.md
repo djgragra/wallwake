@@ -26,11 +26,11 @@ Costruita e provata su un tablet Yotopt con Android 9. Non è un clone di Fully 
 ## Schermate
 
 <p>
-<img src="docs/screenshots/01-welcome.png" width="48%"> <img src="docs/screenshots/02-connect.png" width="48%">
-<img src="docs/screenshots/03-setup.png" width="48%"> <img src="docs/screenshots/04-motion.png" width="48%">
+<img src="docs/screenshots/it/02-collegamento.png" width="48%"> <img src="docs/screenshots/it/03-configurazione.png" width="48%">
+<img src="docs/screenshots/it/04-movimento.png" width="48%"> <img src="docs/screenshots/it/05-kiosk.png" width="48%">
 </p>
 
-L'app segue la lingua del sistema (le schermate sopra sono in inglese).
+L'app segue la lingua del sistema.
 
 ## Guida rapida (5 passi)
 
