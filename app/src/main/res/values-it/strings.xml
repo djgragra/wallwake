@@ -65,4 +65,15 @@
     <string name="btn_reboot">Riavvia il tablet</string>
     <string name="toast_reboot_no_owner">Il riavvio richiede il device owner</string>
     <string name="hint_dash_short">Percorso o URL della dashboard</string>
+    <string name="title_welcome">Benvenuto</string>
+    <string name="welcome_text">1) Scrivi qui sotto l\'indirizzo di Home Assistant (per esempio http://homeassistant.local:8123).\n2) Nella scheda Configurazione di Home Assistant tocca Copia YAML e incollalo in un file packages/wallwake.yaml su Home Assistant, poi riavvialo.\n3) Tocca Salva e avvia, poi Apri la dashboard. Guida completa: github.com/djgragra/wallwake</string>
+    <string name="title_setup">Configurazione di Home Assistant</string>
+    <string name="setup_help">L\'app genera lo YAML per Home Assistant con indirizzo, chiave e webhook di questo tablet.</string>
+    <string name="btn_copy_yaml">Copia lo YAML per Home Assistant</string>
+    <string name="btn_share_yaml">Condividi lo YAML</string>
+    <string name="btn_test_ha">Prova il collegamento a Home Assistant</string>
+    <string name="btn_test_hook">Invia un movimento di prova a Home Assistant</string>
+    <string name="toast_need_url">Scrivi prima l\'indirizzo di Home Assistant</string>
+    <string name="toast_yaml_copied">YAML copiato. Incollalo in packages/wallwake.yaml su Home Assistant.</string>
+    <string name="sw_reveal">Mostra ID webhook e chiave</string>
 </resources>

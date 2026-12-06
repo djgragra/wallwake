@@ -15,12 +15,34 @@ final class Prefs {
         return sp.getString("haUrl", "");
     }
 
+    /** ID del webhook: generato al primo uso (lo si copia in Home Assistant) */
     String webhookId() {
-        return sp.getString("webhookId", "");
+        String v = sp.getString("webhookId", "");
+        if (v.isEmpty()) {
+            v = "wallwake-" + random(20);
+            sp.edit().putString("webhookId", v).apply();
+        }
+        return v;
     }
 
+    /** chiave dei comandi: generata al primo uso */
     String key() {
-        return sp.getString("key", "");
+        String v = sp.getString("key", "");
+        if (v.isEmpty()) {
+            v = random(24);
+            sp.edit().putString("key", v).apply();
+        }
+        return v;
+    }
+
+    private static String random(int n) {
+        final String abc = "abcdefghijkmnpqrstuvwxyz23456789";
+        final java.security.SecureRandom r = new java.security.SecureRandom();
+        final StringBuilder b = new StringBuilder();
+        for (int i = 0; i < n; i++) {
+            b.append(abc.charAt(r.nextInt(abc.length())));
+        }
+        return b.toString();
     }
 
     int port() {

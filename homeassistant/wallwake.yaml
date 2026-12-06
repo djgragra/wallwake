@@ -1,27 +1,36 @@
-# WallWake: Home Assistant side. Put this file in packages/ (or merge it into your configuration).
-# Replace:
-#   WEBHOOK_ID    the "Webhook ID" you typed in the app (use a long random string)
-#   TABLET_IP     the tablet's IP address (give it a fixed address in your router)
-#   COMMAND_KEY   the "Command key" you typed in the app
-# Better: put the three values in secrets.yaml and use !secret.
+# WallWake: Home Assistant package (example).
+# The app generates this file for you with the right address, key and webhook:
+# WallWake > "Home Assistant setup" > "Copy Home Assistant YAML". Use that one; this is a reference.
+#
+# Save as <config>/packages/wallwake.yaml. configuration.yaml needs:
+#   homeassistant:
+#     packages: !include_dir_named packages
 
 rest_command:
   wallwake_screen_on:
-    url: "http://TABLET_IP:8765/screen_on?sec=60&key=COMMAND_KEY"
+    url: "http://TABLET_IP:8765/screen_on?sec=60"
     method: get
     timeout: 5
+    headers:
+      X-WallWake-Key: "COMMAND_KEY"
   wallwake_screen_off:
-    url: "http://TABLET_IP:8765/screen_off?key=COMMAND_KEY"
+    url: "http://TABLET_IP:8765/screen_off"
     method: get
     timeout: 5
+    headers:
+      X-WallWake-Key: "COMMAND_KEY"
   wallwake_reload:
-    url: "http://TABLET_IP:8765/reload?key=COMMAND_KEY"
+    url: "http://TABLET_IP:8765/reload"
     method: get
     timeout: 5
+    headers:
+      X-WallWake-Key: "COMMAND_KEY"
   wallwake_status:
-    url: "http://TABLET_IP:8765/status?key=COMMAND_KEY"
+    url: "http://TABLET_IP:8765/status"
     method: get
     timeout: 5
+    headers:
+      X-WallWake-Key: "COMMAND_KEY"
 
 template:
   - triggers:
@@ -39,8 +48,7 @@ template:
         attributes:
           score: "{{ trigger.json.score | default(0) }}"
 
-# Optional: reload the dashboard on the tablet 2 minutes after Home Assistant starts
-# (after a restart the page can stay stuck on the old frontend).
+# Optional: reload the dashboard on the tablet 2 minutes after Home Assistant starts.
 automation:
   - alias: wallwake_reload_after_ha_start
     id: wallwake_reload_after_ha_start

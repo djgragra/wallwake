@@ -75,6 +75,20 @@ public class MainActivity extends Activity {
         }
     };
 
+    /** facoltativo: la preferenza "lang" (es. "en") forza la lingua dell'app, utile per gli screenshot */
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        final String lang = base.getSharedPreferences("wallwake", MODE_PRIVATE).getString("lang", "");
+        android.util.Log.i("WallWake", "lang override=" + lang);
+        if (lang.isEmpty()) {
+            super.attachBaseContext(base);
+            return;
+        }
+        final android.content.res.Configuration conf = new android.content.res.Configuration(base.getResources().getConfiguration());
+        conf.setLocale(new Locale(lang));
+        super.attachBaseContext(base.createConfigurationContext(conf));
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -113,6 +127,10 @@ public class MainActivity extends Activity {
         titles.addView(label("v" + versione, 13, MUTED, false));
         head.addView(titles);
         col.addView(head);
+        if (prefs.haUrl().isEmpty()) {
+            final LinearLayout welcome = card(col, getString(R.string.title_welcome));
+            welcome.addView(label(getString(R.string.welcome_text), 14, INK, false));
+        }
 
         // ---- stato
         final LinearLayout status = card(col, getString(R.string.title_status));
@@ -127,6 +145,10 @@ public class MainActivity extends Activity {
         actions.setPadding(0, dp(12), 0, 0);
         actions.addView(weighted(primary(getString(R.string.btn_save), v -> saveAndStart())));
         actions.addView(weighted(secondary(getString(R.string.btn_open), v -> {
+            if (sinSpazi(etUrl).isEmpty()) {
+                Toast.makeText(this, R.string.toast_need_url, Toast.LENGTH_LONG).show();
+                return;
+            }
             saveAndStart();
             startActivity(new Intent(this, DashboardActivity.class));
         })));
@@ -152,6 +174,38 @@ public class MainActivity extends Activity {
         etHook = field(conn, getString(R.string.hint_hook), prefs.webhookId(), false);
         etKey = field(conn, getString(R.string.hint_key), prefs.key(), false);
         etPort = field(conn, getString(R.string.hint_port), String.valueOf(prefs.port()), true);
+        final int hidden = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
+        etHook.setInputType(hidden);
+        etKey.setInputType(hidden);
+        final Switch reveal = sw(conn, getString(R.string.sw_reveal), false);
+        reveal.setOnCheckedChangeListener((b, on) -> {
+            final int t = on ? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD : hidden;
+            etHook.setInputType(t);
+            etKey.setInputType(t);
+        });
+
+        // ---- configurazione di Home Assistant
+        final LinearLayout setup = card(col, getString(R.string.title_setup));
+        setup.addView(label(getString(R.string.setup_help), 13, MUTED, false));
+        setup.addView(tool(getString(R.string.btn_copy_yaml), v -> copyYaml()));
+        setup.addView(tool(getString(R.string.btn_share_yaml), v -> shareYaml()));
+        setup.addView(tool(getString(R.string.btn_test_ha), v -> {
+            final String url = sinSpazi(etUrl).replaceAll("/+$", "");
+            if (url.isEmpty()) {
+                Toast.makeText(this, R.string.toast_need_url, Toast.LENGTH_LONG).show();
+                return;
+            }
+            HaSetup.testConnection(url, m -> runOnUiThread(() -> Toast.makeText(this, m, Toast.LENGTH_LONG).show()));
+        }));
+        setup.addView(tool(getString(R.string.btn_test_hook), v -> {
+            final String url = sinSpazi(etUrl).replaceAll("/+$", "");
+            if (url.isEmpty()) {
+                Toast.makeText(this, R.string.toast_need_url, Toast.LENGTH_LONG).show();
+                return;
+            }
+            HaSetup.testWebhook(url, sinSpazi(etHook),
+                    m -> runOnUiThread(() -> Toast.makeText(this, m, Toast.LENGTH_LONG).show()));
+        }));
 
         // ---- dashboard
         final LinearLayout dash = card(col, getString(R.string.title_dash));
@@ -298,6 +352,25 @@ public class MainActivity extends Activity {
         }
         startForegroundService(new Intent(this, MotionService.class).setAction(MotionService.ACTION_START));
         Toast.makeText(this, getString(R.string.toast_saved), Toast.LENGTH_SHORT).show();
+    }
+
+    private String currentYaml() {
+        return HaSetup.yaml(prefs, MotionService.localIp());
+    }
+
+    private void copyYaml() {
+        saveAndStart();
+        final android.content.ClipboardManager cm =
+                (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("wallwake.yaml", currentYaml()));
+        Toast.makeText(this, R.string.toast_yaml_copied, Toast.LENGTH_LONG).show();
+    }
+
+    private void shareYaml() {
+        saveAndStart();
+        final Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, "wallwake.yaml").putExtra(Intent.EXTRA_TEXT, currentYaml());
+        startActivity(Intent.createChooser(send, getString(R.string.btn_share_yaml)));
     }
 
     private void applyKiosk() {

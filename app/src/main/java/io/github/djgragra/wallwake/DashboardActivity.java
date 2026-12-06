@@ -68,7 +68,7 @@ public class DashboardActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
-                Status.page = "caricata";
+                Status.page = "loaded";
                 if (prontaDa == 0) {
                     prontaDa = SystemClock.elapsedRealtime();
                 }
@@ -77,7 +77,7 @@ public class DashboardActivity extends Activity {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
-                    Status.page = "errore: " + error.getDescription();
+                    Status.page = "error: " + error.getDescription();
                     main.removeCallbacks(retry);
                     main.postDelayed(retry, 10000);
                 }
@@ -86,7 +86,7 @@ public class DashboardActivity extends Activity {
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
                 // il processo della WebView e' morto: ricrea tutto
-                Status.page = "WebView riavviata";
+                Status.page = "WebView restarted";
                 main.post(() -> {
                     final ViewGroup parent = (ViewGroup) view.getParent();
                     if (parent != null) {
@@ -108,7 +108,7 @@ public class DashboardActivity extends Activity {
         loadedUrl = url;
         prontaDa = 0;
         Status.pageLoads++;
-        Status.page = "caricamento";
+        Status.page = "loading";
         web.loadUrl(url);
     }
 
@@ -119,7 +119,7 @@ public class DashboardActivity extends Activity {
 
     /** pagina caricata senza errori da almeno ms millisecondi */
     boolean paginaPronta(long ms) {
-        return "caricata".equals(Status.page) && prontaDa != 0
+        return "loaded".equals(Status.page) && prontaDa != 0
                 && SystemClock.elapsedRealtime() - prontaDa >= ms;
     }
 

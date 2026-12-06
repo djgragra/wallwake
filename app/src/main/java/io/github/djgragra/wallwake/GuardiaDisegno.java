@@ -71,7 +71,7 @@ final class GuardiaDisegno {
         }
         final DashboardActivity d = dashboardDavanti();
         if (d == null) {
-            Status.sblocco = "prova non possibile: dashboard non davanti";
+            Status.sblocco = "test not possible: dashboard not in front";
             return;
         }
         occupata = true;
@@ -155,8 +155,8 @@ final class GuardiaDisegno {
             ultimoSblocco = SystemClock.elapsedRealtime();
         }
         host.tieniAcceso();
-        Status.sblocco = "livello " + livello + " in corso";
-        Log.i(MotionService.TAG, "disegno fermo: sblocco livello " + livello);
+        Status.sblocco = "level " + livello + " running";
+        Log.i(MotionService.TAG, "drawing frozen: unfreeze level " + livello);
         final DashboardActivity d = DashboardActivity.instance;
         long attesa = 10000;
         if (livello == 1) {
@@ -191,7 +191,7 @@ final class GuardiaDisegno {
     /** "seconda" = e' gia' la seconda misura: una sola lenta subito dopo lo sblocco non basta per salire */
     private void verifica(int livello, int massimo, int tentativi, boolean seconda) {
         if (!host.schermoAcceso()) {
-            fine("interrotto al livello " + livello + ": schermo spento", false);
+            fine("stopped at level " + livello + ": screen off", false);
             return;
         }
         final DashboardActivity d = dashboardDavanti();
@@ -200,23 +200,23 @@ final class GuardiaDisegno {
                 host.tieniAcceso();
                 dopo(10000, () -> verifica(livello, massimo, tentativi - 1, seconda));
             } else {
-                fine("livello " + livello + ": dashboard non verificabile", false);
+                fine("level " + livello + ": dashboard cannot be verified", false);
             }
             return;
         }
         d.misuraDisegno(DURATA_MS, n -> {
             registra(n);
             if (!host.schermoAcceso()) {
-                fine("interrotto al livello " + livello + ": schermo spento", false);
+                fine("stopped at level " + livello + ": screen off", false);
             } else if (n >= soglia) {
-                fine("sbloccato al livello " + livello, true);
+                fine("unfrozen at level " + livello, true);
             } else if (!seconda) {
                 host.tieniAcceso();
                 dopo(5000, () -> verifica(livello, massimo, tentativi, true));
             } else if (livello < massimo) {
                 sblocca(livello + 1, massimo);
             } else {
-                fine("non riuscito (livello " + livello + ")", false);
+                fine("failed (level " + livello + ")", false);
             }
         });
     }

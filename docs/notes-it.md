@@ -1,5 +1,7 @@
 # WallWake: note tecniche (italiano)
 
+> Le chiamate HTTP e i campi di `/status` sono stati rinominati in inglese: vedi [api.md](api.md), che e' la documentazione aggiornata.
+
 Dettagli di funzionamento, comandi HTTP e procedura di sblocco. Per l'installazione vedi il README.
 
 ## Cosa fa
@@ -18,7 +20,7 @@ Dettagli di funzionamento, comandi HTTP e procedura di sblocco. Per l'installazi
 - **Dashboard (0.7)**: WebView a schermo intero con la dashboard scelta, o in alternativa l'app Companion (impostazione "Cosa mostrare"). Resta viva con lo schermo spento; si ricarica da sola solo se la WebView muore o la pagina non si carica. `/viewer?mode=dashboard|companion` cambia vista da remoto, `/reload` la ricarica, `/status` dice `viewer`, `page`, `page_loads`.
 
 ## Taratura della camera (0.10)
-Senza reinstallare: `/regola?sens=1..100&soglia_buio=1..10&esposizione=N&fps=min-max|auto` (solo i
+Senza reinstallare: `/tune?sens=1..100&dark_threshold=1..10&exposure=N&fps=min-max|auto` (solo i
 parametri indicati; `soglia_buio=10` = come la 0.9). `/status` dice `luce` (0-255), `rumore`, `soglia_cella`,
 `last_score`, `score_max` (azzerabile con `?azzera=1`), `soglia`, `sensibilita`, `fps`, `fps_disponibili`,
 `esposizione`, `esposizione_limiti`, `schermo`, `camera_sempre`. La sensibilita' cambiata da remoto va
@@ -33,9 +35,9 @@ sano: oltre 100). Se per due volte sono meno di 10 prova in ordine, ricontrollan
 2. chiude e riapre la schermata con una WebView nuova (ricarica la pagina);
 3. passa all'app Companion per 25 s e torna (rimedio verificato a mano il 29/11).
 
-Comandi (con la chiave): `/disegno` misura subito (esito in `/status`), `/disegno?soglia=100000` finge il
-blocco e prova la sequenza, `/sblocca?livello=1|2|3` esegue un solo passo (senza livello: la sequenza),
-`/sblocco_auto?enabled=0|1`. In `/status`: `disegno` (fotogrammi, -1 = non misurato), `disegno_ms_ago`,
+Comandi (con la chiave): `/draw` misura subito (esito in `/status`), `/draw?threshold=100000` finge il
+blocco e prova la sequenza, `/unfreeze?level=1|2|3` esegue un solo passo (senza livello: la sequenza),
+`/auto_unfreeze?enabled=0|1`. In `/status`: `disegno` (fotogrammi, -1 = non misurato), `disegno_ms_ago`,
 `blocchi` e `sblocchi` (veri, conservati tra i riavvii), `sblocco` (ultimo da questo avvio, prove
 comprese), `ultimo_sblocco`.
 

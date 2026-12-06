@@ -1,0 +1,65 @@
+# Example wall-panel dashboard for WallWake. Uses only built-in Home Assistant cards (no HACS).
+#
+# How to use it:
+#   1. Settings > Dashboards > Add dashboard > "New dashboard from scratch", call it "Tablet".
+#   2. Open it, three-dot menu > Edit dashboard > three-dot menu > Raw configuration editor.
+#   3. Replace everything with this file and change the entity ids to yours.
+#   4. In WallWake, set "Dashboard path" to /dashboard-tablet/home (the URL of your dashboard).
+title: Tablet
+views:
+  - title: Home
+    path: home
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Now
+          - type: weather-forecast
+            entity: weather.home
+            show_forecast: false
+          - type: tile
+            entity: sensor.outdoor_temperature
+            name: Outside
+          - type: tile
+            entity: person.me
+            name: Me
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+          - type: tile
+            entity: light.living_room
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.kitchen
+          - type: tile
+            entity: light.bedroom
+          - type: tile
+            entity: scene.evening
+            name: Evening
+      - type: grid
+        cards:
+          - type: heading
+            heading: House
+          - type: tile
+            entity: climate.living_room
+            features:
+              - type: climate-hvac-modes
+                hvac_modes: [off, cool, heat]
+          - type: tile
+            entity: media_player.tv
+          - type: tile
+            entity: lock.front_door
+          - type: tile
+            entity: alarm_control_panel.home
+      - type: grid
+        cards:
+          - type: heading
+            heading: Today
+          - type: calendar
+            entities:
+              - calendar.family
+            initial_view: listWeek

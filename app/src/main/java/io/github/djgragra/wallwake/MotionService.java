@@ -560,7 +560,7 @@ public class MotionService extends Service {
         final DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE);
         final ComponentName admin = new ComponentName(this, AdminReceiver.class);
         if (!dpm.isAdminActive(admin)) {
-            return err("amministratore del dispositivo non attivo");
+            return err("device admin not enabled");
         }
         if (screenLock != null && screenLock.isHeld()) {
             screenLock.release();
@@ -571,6 +571,9 @@ public class MotionService extends Service {
 
     /** porta davanti la dashboard: la WebView di WallWake (dashboard) oppure l'app Companion */
     private void launchHa() {
+        if (prefs.haUrl().isEmpty() && !"companion".equals(prefs.viewer())) {
+            return;
+        }
         if (!"companion".equals(prefs.viewer())) {
             final Intent d = new Intent(this, DashboardActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
@@ -679,10 +682,14 @@ public class MotionService extends Service {
             final BufferedReader r = new BufferedReader(new InputStreamReader(s.getInputStream(), "UTF-8"));
             final String line = r.readLine();
             String h;
+            String headerKey = null;
             while ((h = r.readLine()) != null && !h.isEmpty()) {
-                // intestazioni ignorate
+                // la chiave puo arrivare anche nell'intestazione X-WallWake-Key (meglio che nell'URL)
+                if (h.regionMatches(true, 0, "X-WallWake-Key:", 0, 15)) {
+                    headerKey = h.substring(15).trim();
+                }
             }
-            final byte[] body = route(line).getBytes("UTF-8");
+            final byte[] body = route(line, headerKey).getBytes("UTF-8");
             final OutputStream o = s.getOutputStream();
             o.write(("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + body.length
                     + "\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));
@@ -697,13 +704,13 @@ public class MotionService extends Service {
         }
     }
 
-    private String route(String requestLine) {
+    private String route(String requestLine, String headerKey) {
         if (requestLine == null) {
-            return err("richiesta vuota");
+            return err("empty request");
         }
         final String[] parts = requestLine.split(" ");
         if (parts.length < 2) {
-            return err("richiesta non valida");
+            return err("invalid request");
         }
         final Uri u = Uri.parse("http://x" + parts[1]);
         final String path = u.getPath() == null ? "/" : u.getPath();
@@ -711,29 +718,30 @@ public class MotionService extends Service {
             return "{\"ok\":true}";
         }
         final String key = prefs.key();
-        if (key.isEmpty() || !key.equals(u.getQueryParameter("key"))) {
-            return err("chiave non valida");
+        final String given = headerKey != null ? headerKey : u.getQueryParameter("key");
+        if (key.isEmpty() || !key.equals(given)) {
+            return err("invalid key");
         }
         switch (path) {
             case "/status": {
                 final String risposta = status();
-                // ?azzera=1 riparte il punteggio massimo (per tarare: azzera, muoversi, rileggere)
-                if ("1".equals(u.getQueryParameter("azzera"))) {
+                // ?reset=1 riparte il punteggio massimo (per tarare: azzera, muoversi, rileggere)
+                if ("1".equals(u.getQueryParameter("reset"))) {
                     Status.scoreMax = 0;
                 }
                 return risposta;
             }
-            case "/regola": {
-                // /regola?sens=1..100&soglia_buio=1..10&esposizione=N&fps=min-max|auto (solo quelli indicati)
+            case "/tune": {
+                // /tune?sens=1..100&dark_threshold=1..10&exposure=N&fps=min-max|auto (only the ones given)
                 final int sens = parseInt(u.getQueryParameter("sens"), -1);
                 if (sens >= 1 && sens <= 100) {
                     prefs.setSensitivity(sens);
                 }
-                final int buio = parseInt(u.getQueryParameter("soglia_buio"), -1);
+                final int buio = parseInt(u.getQueryParameter("dark_threshold"), -1);
                 if (buio >= 1 && buio <= 10) {
                     prefs.setSogliaBuio(buio);
                 }
-                final int esposizione = parseInt(u.getQueryParameter("esposizione"), Integer.MIN_VALUE);
+                final int esposizione = parseInt(u.getQueryParameter("exposure"), Integer.MIN_VALUE);
                 if (esposizione != Integer.MIN_VALUE) {
                     prefs.setEsposizione(esposizione);
                 }
@@ -777,28 +785,28 @@ public class MotionService extends Service {
             case "/reload": {
                 final DashboardActivity d = DashboardActivity.instance;
                 if (d == null) {
-                    return err("dashboard non aperta");
+                    return err("dashboard not open");
                 }
                 d.reload();
                 return ok();
             }
-            case "/disegno": {
-                // misura il disegno (risultato in /status); ?soglia=N alta = prova della sequenza di sblocco
-                final int soglia = parseInt(u.getQueryParameter("soglia"), 0);
+            case "/draw": {
+                // misura il disegno (risultato in /status); ?threshold=N alta = prova della sequenza di sblocco
+                final int soglia = parseInt(u.getQueryParameter("threshold"), 0);
                 main.post(() -> guardia.provaDisegno(soglia));
                 return ok();
             }
-            case "/sblocca": {
-                // /sblocca?livello=1|2|3 esegue solo quel passo; senza livello parte la sequenza
-                final int livello = parseInt(u.getQueryParameter("livello"), 0);
+            case "/unfreeze": {
+                // /unfreeze?level=1|2|3 esegue solo quel passo; senza livello parte la sequenza
+                final int livello = parseInt(u.getQueryParameter("level"), 0);
                 main.post(() -> guardia.sbloccaDaRemoto(livello));
                 return ok();
             }
-            case "/sblocco_auto":
+            case "/auto_unfreeze":
                 prefs.setAutoSblocco(!"0".equals(u.getQueryParameter("enabled")));
                 return ok();
             default:
-                return err("comando sconosciuto");
+                return err("unknown command");
         }
     }
 
@@ -808,31 +816,31 @@ public class MotionService extends Service {
                 + ",\"motion_enabled\":" + prefs.motionEnabled()
                 + ",\"last_score\":" + String.format(Locale.US, "%.3f", Status.lastScore)
                 + ",\"score_max\":" + String.format(Locale.US, "%.3f", Status.scoreMax)
-                + ",\"soglia\":" + String.format(Locale.US, "%.3f",
+                + ",\"threshold\":" + String.format(Locale.US, "%.3f",
                         MotionDetector.minScoreForSensitivity(prefs.sensitivity()))
-                + ",\"sensibilita\":" + prefs.sensitivity()
-                + ",\"luce\":" + String.format(Locale.US, "%.1f", Status.luce)
-                + ",\"rumore\":" + String.format(Locale.US, "%.2f", Status.rumore)
-                + ",\"soglia_cella\":" + String.format(Locale.US, "%.1f", Status.sogliaCella)
-                + ",\"soglia_buio\":" + prefs.sogliaBuio()
+                + ",\"sensitivity\":" + prefs.sensitivity()
+                + ",\"light\":" + String.format(Locale.US, "%.1f", Status.luce)
+                + ",\"noise\":" + String.format(Locale.US, "%.2f", Status.rumore)
+                + ",\"cell_threshold\":" + String.format(Locale.US, "%.1f", Status.sogliaCella)
+                + ",\"dark_threshold\":" + prefs.sogliaBuio()
                 + ",\"fps\":\"" + Status.fps + "\""
-                + ",\"fps_disponibili\":\"" + Status.fpsDisponibili + "\""
-                + ",\"esposizione\":" + Status.esposizione
-                + ",\"esposizione_limiti\":\"" + Status.esposizioneLimiti + "\""
-                + ",\"schermo\":" + schermoAcceso()
-                + ",\"camera_sempre\":" + prefs.cameraAlways()
+                + ",\"fps_available\":\"" + Status.fpsDisponibili + "\""
+                + ",\"exposure\":" + Status.esposizione
+                + ",\"exposure_limits\":\"" + Status.esposizioneLimiti + "\""
+                + ",\"screen\":" + schermoAcceso()
+                + ",\"camera_always\":" + prefs.cameraAlways()
                 + ",\"last_motion_ms_ago\":" + ago
                 + ",\"frames\":" + Status.frames
                 + ",\"viewer\":\"" + prefs.viewer() + "\""
                 + ",\"page\":\"" + Status.page.replace("\"", "'") + "\""
                 + ",\"page_loads\":" + Status.pageLoads
-                + ",\"auto_sblocco\":" + prefs.autoSblocco()
-                + ",\"disegno\":" + Status.disegno
-                + ",\"disegno_ms_ago\":" + (Status.disegnoAt == 0 ? -1 : System.currentTimeMillis() - Status.disegnoAt)
-                + ",\"blocchi\":" + prefs.blocchi()
-                + ",\"sblocchi\":" + prefs.sblocchi()
-                + ",\"sblocco\":\"" + Status.sblocco.replace("\"", "'") + "\""
-                + ",\"ultimo_sblocco\":\"" + prefs.ultimoSblocco().replace("\"", "'") + "\"}";
+                + ",\"auto_unfreeze\":" + prefs.autoSblocco()
+                + ",\"draw_frames\":" + Status.disegno
+                + ",\"draw_ms_ago\":" + (Status.disegnoAt == 0 ? -1 : System.currentTimeMillis() - Status.disegnoAt)
+                + ",\"freezes\":" + prefs.blocchi()
+                + ",\"unfreezes\":" + prefs.sblocchi()
+                + ",\"unfreeze\":\"" + Status.sblocco.replace("\"", "'") + "\""
+                + ",\"last_unfreeze\":\"" + prefs.ultimoSblocco().replace("\"", "'") + "\"}";
     }
 
     private String versionName() {
