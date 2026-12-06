@@ -42,13 +42,53 @@ final class KioskMode {
         try {
             d.setLockTaskPackages(a, enable ? new String[]{c.getPackageName()} : new String[0]);
             if (Build.VERSION.SDK_INT >= 28) {
-                d.setLockTaskFeatures(a, 0);
+                // 0x10 = LOCK_TASK_FEATURE_GLOBAL_ACTIONS: il tasto power mostra Spegni/Riavvia
+                d.setLockTaskFeatures(a, enable ? 0x10 : 0);
             }
+            setAsHome(c, enable);
             d.setStatusBarDisabled(a, enable);
             d.setKeyguardDisabled(a, enable);
             return true;
         } catch (Exception e) {
             Log.w(TAG, "kiosk apply", e);
+            return false;
+        }
+    }
+
+    /**
+     * In modalita kiosk WallWake diventa la schermata Home del tablet (fissa, la sceglie il device owner):
+     * dopo un riavvio e Android stesso a aprirla, senza dipendere dal broadcast di avvio (che alcune ROM,
+     * come il Duraspeed di MediaTek, bloccano alle app non in lista).
+     */
+    private static void setAsHome(Context c, boolean on) {
+        final android.content.pm.PackageManager pm = c.getPackageManager();
+        final ComponentName alias = new ComponentName(c, "io.github.djgragra.wallwake.HomeAlias");
+        pm.setComponentEnabledSetting(alias, on
+                        ? android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        : android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                android.content.pm.PackageManager.DONT_KILL_APP);
+        final DevicePolicyManager d = dpm(c);
+        final ComponentName a = admin(c);
+        if (on) {
+            final android.content.IntentFilter f = new android.content.IntentFilter(android.content.Intent.ACTION_MAIN);
+            f.addCategory(android.content.Intent.CATEGORY_HOME);
+            f.addCategory(android.content.Intent.CATEGORY_DEFAULT);
+            d.addPersistentPreferredActivity(a, f, alias);
+        } else {
+            d.clearPackagePersistentPreferredActivities(a, c.getPackageName());
+        }
+    }
+
+    /** riavvia il tablet (solo device owner) */
+    static boolean reboot(Context c) {
+        if (!isOwner(c)) {
+            return false;
+        }
+        try {
+            dpm(c).reboot(admin(c));
+            return true;
+        } catch (Exception e) {
+            Log.w(TAG, "reboot", e);
             return false;
         }
     }

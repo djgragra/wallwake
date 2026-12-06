@@ -47,6 +47,12 @@ public class DashboardActivity extends Activity {
                 | WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.parseColor("#0e1013")));
         makeWebView();
+        // aperta come Home dopo un riavvio: assicura che il servizio (camera, comandi) giri
+        final Prefs boot = new Prefs(this);
+        if ((boot.serviceWanted() || boot.kioskMode()) && !Status.running) {
+            startForegroundService(new Intent(this, MotionService.class)
+                    .setAction(MotionService.ACTION_START).putExtra(MotionService.EXTRA_BOOT, false));
+        }
     }
 
     @SuppressWarnings("SetJavaScriptEnabled")

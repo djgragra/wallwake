@@ -53,4 +53,16 @@
     <string name="toast_kiosk_on">Kiosk mode on. It locks when the dashboard is shown.</string>
     <string name="toast_kiosk_off">Kiosk mode off.</string>
     <string name="toast_kiosk_released">Device owner released. The tablet is back to normal.</string>
+    <string name="title_status">Status</string>
+    <string name="title_conn">Home Assistant</string>
+    <string name="title_dash">Dashboard</string>
+    <string name="title_motion">Motion</string>
+    <string name="title_behavior">Behaviour</string>
+    <string name="title_kiosk">Kiosk mode</string>
+    <string name="title_tools">Tools</string>
+    <string name="details_show">Show details</string>
+    <string name="details_hide">Hide details</string>
+    <string name="btn_reboot">Restart the tablet</string>
+    <string name="toast_reboot_no_owner">Restart needs device owner mode</string>
+    <string name="hint_dash_short">Dashboard path or URL</string>
 </resources>
