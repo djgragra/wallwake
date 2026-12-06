@@ -3,9 +3,9 @@
 Two optional steps that make a slow tablet behave like a dedicated panel. Both are **reversible**, need
 a computer with `adb` once, and neither replaces Android.
 
-> Not yet tested on a wide range of tablets. The author has used the debloat steps on one Android 9
-> tablet; the device-owner kiosk mode is new in 0.11. Vendor ROMs can refuse `set-device-owner`.
-> Read "Undo" first.
+> **Not yet tested on a real tablet.** Both parts are new in 0.11: the code builds, but nobody has run
+> them yet. Vendor ROMs can also refuse `set-device-owner`. Read "Undo" first, and please report what
+> happens on your tablet.
 
 ## 1. Kiosk mode (device owner)
 

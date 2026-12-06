@@ -11,8 +11,8 @@ android {
         minSdk 26
         // target 28 = Android 9 (il tablet): niente restrizioni piu' recenti su servizi e avvio attivita' dal background
         targetSdk 28
-        versionCode 10
-        versionName '0.10'
+        versionCode 11
+        versionName '0.11'
     }
 
     buildTypes {
