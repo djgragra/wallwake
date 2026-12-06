@@ -460,7 +460,7 @@ public class MainActivity extends Activity {
     }
 
     private void updateSensText() {
-        tvSens.setText("Sensitivity: " + sbSens.getProgress() + " (higher = triggers on smaller movements)");
+        tvSens.setText(getString(R.string.lbl_sens, sbSens.getProgress()));
     }
 
     // ------------------------------------------------------------------ piccoli attrezzi di interfaccia

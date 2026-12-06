@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.1
+- Italian interface: translated the sensitivity label and fixed accents (Modalità, è, già).
+
 ## 0.11 (first public release)
 - Wake the screen on motion (front camera, analysed on the device), report to Home Assistant by webhook.
 - Dashboard in WallWake's own WebView; automatic unfreeze when the page stops drawing.

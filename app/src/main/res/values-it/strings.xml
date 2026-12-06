@@ -28,7 +28,7 @@
     <string name="admin_expl">Serve per spegnere lo schermo su comando di Home Assistant.</string>
     <string name="btn_test_off">Prova spegnimento schermo (serve l\'amministratore)</string>
     <string name="toast_saved">Salvato</string>
-    <string name="toast_batt_done">Gia\' escluso dal risparmio batteria</string>
+    <string name="toast_batt_done">Già escluso dal risparmio batteria</string>
     <string name="toast_batt_pick">Scegli \"Tutte le app\", poi WallWake, poi \"Non ottimizzare\"</string>
     <string name="toast_batt_manual">Apri Impostazioni > App > WallWake > Batteria e togli l\'ottimizzazione</string>
     <string name="chk_cam_ok">Permesso camera: ok</string>
@@ -43,22 +43,22 @@
     <string name="chk_boot_bad">Avvio all\'accensione: NON attivo (spunta l\'opzione e tocca \"Salva e avvia\")</string>
     <string name="notif_title">WallWake attivo</string>
     <string name="notif_text">Rilevamento movimento e comandi dall\'HA</string>
-    <string name="lbl_kiosk">Modalita\' kiosk (avanzato)</string>
+    <string name="lbl_kiosk">Modalità kiosk (avanzato)</string>
     <string name="cb_kiosk">Blocca il tablet su WallWake (niente Home/Recenti, barra di stato, schermata di blocco)</string>
-    <string name="btn_kiosk_apply">Applica modalita\' kiosk</string>
+    <string name="btn_kiosk_apply">Applica modalità kiosk</string>
     <string name="btn_kiosk_release">Rilascia device owner (annulla tutto)</string>
-    <string name="kiosk_owner_yes">Device owner: si\'. La modalita\' kiosk e\' utilizzabile. Per aprire queste impostazioni da bloccato, tocca 5 volte l\'angolo in alto a sinistra.</string>
+    <string name="kiosk_owner_yes">Device owner: sì. La modalità kiosk è utilizzabile. Per aprire queste impostazioni da bloccato, tocca 5 volte l\'angolo in alto a sinistra.</string>
     <string name="kiosk_owner_no">Device owner: no. Va impostato una volta da computer con adb, vedi docs/kiosk-mode.md.</string>
-    <string name="toast_kiosk_no_owner">WallWake non e\' device owner: vedi docs/kiosk-mode.md</string>
-    <string name="toast_kiosk_on">Modalita\' kiosk attiva. Si blocca quando compare la dashboard.</string>
-    <string name="toast_kiosk_off">Modalita\' kiosk disattivata.</string>
-    <string name="toast_kiosk_released">Device owner rilasciato. Il tablet e\' tornato normale.</string>
+    <string name="toast_kiosk_no_owner">WallWake non è device owner: vedi docs/kiosk-mode.md</string>
+    <string name="toast_kiosk_on">Modalità kiosk attiva. Si blocca quando compare la dashboard.</string>
+    <string name="toast_kiosk_off">Modalità kiosk disattivata.</string>
+    <string name="toast_kiosk_released">Device owner rilasciato. Il tablet è tornato normale.</string>
     <string name="title_status">Stato</string>
     <string name="title_conn">Home Assistant</string>
     <string name="title_dash">Dashboard</string>
     <string name="title_motion">Movimento</string>
     <string name="title_behavior">Comportamento</string>
-    <string name="title_kiosk">Modalita\' kiosk</string>
+    <string name="title_kiosk">Modalità kiosk</string>
     <string name="title_tools">Strumenti</string>
     <string name="details_show">Mostra dettagli</string>
     <string name="details_hide">Nascondi dettagli</string>
@@ -76,4 +76,5 @@
     <string name="toast_need_url">Scrivi prima l\'indirizzo di Home Assistant</string>
     <string name="toast_yaml_copied">YAML copiato. Incollalo in packages/wallwake.yaml su Home Assistant.</string>
     <string name="sw_reveal">Mostra ID webhook e chiave</string>
+    <string name="lbl_sens">Sensibilità: %1$d (più alta = scatta con movimenti più piccoli)</string>
 </resources>

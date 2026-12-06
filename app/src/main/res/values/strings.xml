@@ -76,4 +76,5 @@
     <string name="toast_need_url">Type the Home Assistant address first</string>
     <string name="toast_yaml_copied">YAML copied. Paste it into packages/wallwake.yaml in Home Assistant.</string>
     <string name="sw_reveal">Show webhook ID and key</string>
+    <string name="lbl_sens">Sensitivity: %1$d (higher = triggers on smaller movements)</string>
 </resources>
