@@ -72,9 +72,33 @@ which a wake-on-motion panel needs. This means distribution is by APK, not Googl
 
 ## Security notes
 
-- The command server listens on your LAN over plain HTTP and is protected by a shared key in the
-  query string. Do not expose it to the internet.
-- No image leaves the device.
+What the app can do and where it connects:
+
+- Permissions: camera, network, start at boot, keep awake. No microphone, location, contacts or storage.
+- No third-party libraries, no analytics, no accounts. The app talks to the Home Assistant address you type;
+  the WebView loads the dashboard you choose.
+- Camera frames are analysed on the tablet and never stored or sent.
+
+Limits you should know about:
+
+- The command server listens on every network interface of the tablet, over plain HTTP, protected by a random
+  24-character key (header `X-WallWake-Key`, or `?key=`). Anyone who can sniff your LAN can read the key.
+  **Do not expose the port to the internet**; on a shared or guest network, don't use it.
+- The server handles one request at a time and does not rate-limit: a device on your LAN can keep it busy.
+- The dashboard WebView allows mixed content and plain HTTP (needed for a local Home Assistant), and links
+  open inside it. Use a non-admin Home Assistant user for the tablet.
+
+These notes come from an AI-assisted reading of the network-facing code (December 2026), not from an
+independent audit. WallWake is written with the help of Claude and tested on real hardware. Found a problem?
+Please open an issue.
+
+## Android developer verification (2027)
+
+Google is introducing developer verification for apps installed on certified Android devices. It does not yet
+apply to APKs downloaded from here in most countries; global rollout is announced for 2027. Apps from
+unregistered developers will still be installable with ADB or through Android's "advanced flow" (a one-time
+setup with a one-day wait). See [Google's page](https://developer.android.com/developer-verification) for the
+current rules.
 
 ## Language
 

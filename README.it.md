@@ -63,9 +63,36 @@ bloccato sulla dashboard (reversibile) e come disattivare il superfluo su un And
 
 ## Sicurezza
 
-- Il server dei comandi ascolta sulla tua LAN in HTTP semplice ed è protetto da una chiave condivisa. Non
-  esporlo su internet.
-- Nessuna immagine esce dal dispositivo.
+Cosa può fare l'app e dove si collega:
+
+- Permessi: fotocamera, rete, avvio all'accensione, tenere sveglio il dispositivo. Niente microfono, posizione,
+  contatti o memoria.
+- Nessuna libreria di terze parti, nessuna statistica, nessun account. L'app parla con l'indirizzo di Home
+  Assistant che scrivi tu; la WebView carica la dashboard che scegli.
+- I fotogrammi della fotocamera sono analizzati sul tablet e non vengono mai salvati né inviati.
+
+Limiti da conoscere:
+
+- Il server dei comandi ascolta su tutte le interfacce di rete del tablet, in HTTP semplice, protetto da una
+  chiave casuale di 24 caratteri (intestazione `X-WallWake-Key`, oppure `?key=`). Chi può intercettare il
+  traffico della tua LAN può leggerla. **Non esporre la porta su internet**; su reti condivise o per ospiti
+  non usarlo.
+- Il server serve una richiesta alla volta e non ha limiti di frequenza: un dispositivo in LAN può tenerlo
+  occupato.
+- La WebView accetta contenuti misti e HTTP semplice (serve per un Home Assistant locale) e i link si aprono
+  al suo interno. Per il tablet usa un utente di Home Assistant non amministratore.
+
+Queste note vengono da una lettura assistita da AI del codice esposto in rete (dicembre 2026), non da una
+verifica indipendente. WallWake è scritta con l'aiuto di Claude e provata su hardware vero. Hai trovato un
+problema? Apri una issue.
+
+## Verifica degli sviluppatori Android (2027)
+
+Google sta introducendo la verifica degli sviluppatori per le app installate sui dispositivi Android
+certificati. Nella maggior parte dei paesi, Italia compresa, non riguarda ancora gli APK scaricati da qui;
+l'estensione mondiale è annunciata per il 2027. Le app di sviluppatori non registrati resteranno installabili
+con ADB o con la "procedura avanzata" di Android (si configura una volta, con un giorno di attesa). Le regole
+aggiornate sono nella [pagina di Google](https://developer.android.com/developer-verification).
 
 ## Compilare
 
